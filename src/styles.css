@@ -1,0 +1,41 @@
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f3efe6;
+  --color-ink: #1a1814;
+  --color-paper: #fffdf8;
+  --color-line: #e3dacb;
+  --color-muted: #6f675e;
+  --color-teal: #0d6e68;
+  --color-miss: #9d3418;
+  --font-sans: "Outfit Variable", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    height: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .safe-b {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
